@@ -68,6 +68,8 @@ tfoot td{font-weight:700;border-bottom:0}
 .nota{color:var(--pudar);font-size:15px}
 .muat .butang{margin-top:10px;align-self:flex-start}
 .muat .kedua{font-size:15px;font-weight:600;color:var(--biru);margin-top:6px}
+.muat+.pengantar{margin-top:30px}
+code{font:inherit;font-weight:600;overflow-wrap:anywhere}
 .kaki{margin-top:90px;color:#fff;opacity:.8;font-size:15px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 @media (max-width:900px){
