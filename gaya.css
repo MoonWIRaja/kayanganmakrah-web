@@ -1,0 +1,112 @@
+/* KayanganMakrah: meja kraf. Tikar pemotong hijau, kertas koyak, pita pelekat, huruf digunting. */
+@font-face{font-family:"Fredoka";src:url("fon/Fredoka.ttf") format("truetype");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Caveat";src:url("fon/Caveat.ttf") format("truetype");font-weight:400 700;font-display:swap}
+:root{
+  --tikar:#17594a;--tikar-gelap:#114538;--kertas:#f8f1e2;--kertas-tua:#efe3c8;--kraf:#c79f68;--kraf-gelap:#a57f4c;
+  --dakwat:#2b241e;--pudar:#6d6257;--merah:#d9412b;--kuning:#f4c542;--biru:#2c6fb3;--hijau:#2f8a57;--jambu:#ee93a4;
+  --emas:#f1c23b;--perak:#cfd4d8;--gangsa:#d99a5b;
+  --serat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .12  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--dakwat);font:500 17px/1.45 "Fredoka",ui-rounded,"Trebuchet MS",sans-serif;
+  background-color:var(--tikar);
+  background-image:linear-gradient(rgba(255,255,255,.16) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(255,255,255,.16) 1.5px,transparent 1.5px),
+    linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:-1px -1px}
+h1,h2,h3{margin:0;line-height:1.15;font-weight:700}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--biru);outline-offset:3px;border-radius:4px}
+.bungkus{max-width:1040px;margin:0 auto;padding:22px 18px 80px}
+
+/* ---- kertas koyak ---- */
+.kertas{position:relative;isolation:isolate;padding:24px 22px}
+.kertas::before,.kertas::after{content:"";position:absolute;inset:0;z-index:-1}
+.kertas::before{background:#fffdf7;inset:-3px -2px -4px -3px;filter:url(#koyak2) drop-shadow(3px 6px 5px rgba(0,0,0,.33))}
+.kertas::after{background:var(--kertas) var(--serat);filter:url(#koyak)}
+.kertas.kraf::after{background-color:var(--kraf)}
+.kertas.kraf::before{background:#e3c79b}
+.kertas.kuning::after{background-color:#fbe38d}
+.kertas.biru::after{background-color:#bcdcf3}
+.kertas.jambu::after{background-color:#f8c9d1}
+.kertas.garis::after{background-image:var(--serat),repeating-linear-gradient(transparent 0 33px,rgba(44,111,179,.28) 33px 34px)}
+.senget-a{transform:rotate(-.7deg)}.senget-b{transform:rotate(.6deg)}
+
+/* pita pelekat */
+.pita{position:absolute;top:-13px;left:50%;width:108px;height:28px;margin-left:-54px;transform:rotate(-3deg);z-index:2;
+  background:rgba(244,197,66,.78);box-shadow:0 1px 2px rgba(0,0,0,.25);
+  clip-path:polygon(0 12%,4% 0,8% 14%,12% 2%,16% 12%,20% 0,100% 0,96% 14%,100% 30%,97% 46%,100% 62%,96% 80%,100% 100%,0 100%,3% 84%,0 66%,3% 50%,0 34%)}
+.pita.kanan{left:auto;right:18px;margin:0;transform:rotate(5deg)}
+.pita.merah{background:rgba(217,65,43,.75)}.pita.biru{background:rgba(44,111,179,.7)}.pita.hijau{background:rgba(47,138,87,.75)}
+
+/* label status: cebisan kertas */
+.cebis{display:inline-block;padding:2px 11px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;
+  background:var(--pudar);transform:rotate(-2deg);box-shadow:2px 2px 0 rgba(0,0,0,.25);clip-path:polygon(2% 8%,98% 0,100% 90%,3% 100%)}
+.cebis.draf{background:var(--kraf-gelap)}.cebis.buka{background:var(--hijau)}.cebis.tamat{background:var(--merah)}
+
+/* huruf digunting */
+.huruf{display:flex;flex-wrap:wrap;gap:3px 2px;align-items:center}
+.huruf span{display:inline-grid;place-items:center;min-width:1.05em;padding:.04em .16em;font-weight:700;line-height:1.15;
+  background:var(--kertas);color:var(--dakwat);box-shadow:2px 3px 0 rgba(0,0,0,.3)}
+.huruf span.ruang{background:none;box-shadow:none;min-width:.35em;padding:0}
+.huruf span:nth-child(5n+1){background:var(--merah);color:#fff;transform:rotate(-4deg);clip-path:polygon(4% 0,100% 6%,95% 100%,0 94%)}
+.huruf span:nth-child(5n+2){background:var(--kuning);transform:rotate(3deg) translateY(2px);clip-path:polygon(0 5%,96% 0,100% 95%,6% 100%)}
+.huruf span:nth-child(5n+3){background:#fffdf7;transform:rotate(-2deg);clip-path:polygon(3% 3%,100% 0,97% 100%,0 96%)}
+.huruf span:nth-child(5n+4){background:var(--biru);color:#fff;transform:rotate(5deg) translateY(-2px);clip-path:polygon(0 0,95% 4%,100% 100%,5% 95%)}
+.huruf span:nth-child(5n){background:var(--jambu);transform:rotate(-3deg);clip-path:polygon(5% 4%,98% 0,100% 96%,0 100%)}
+
+/* butang: kepingan kertas tebal */
+.butang{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:9px 20px;border:0;cursor:pointer;
+  font-weight:600;font-size:17px;color:var(--dakwat);background:var(--kuning);border-radius:3px 7px 4px 8px;
+  box-shadow:3px 4px 0 rgba(0,0,0,.32);transform:rotate(-.6deg);transition:transform .08s,box-shadow .08s;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.butang:hover{transform:rotate(-.6deg) translate(-1px,-1px);box-shadow:4px 5px 0 rgba(0,0,0,.32)}
+.butang:active{transform:translate(2px,3px);box-shadow:1px 1px 0 rgba(0,0,0,.32)}
+.butang.merah{background:var(--merah);color:#fff}.butang.biru{background:var(--biru);color:#fff}.butang.hijau{background:var(--hijau);color:#fff}
+.butang.putih{background:#fffdf7}.butang.kecil{min-height:36px;padding:4px 13px;font-size:15px}
+.butang[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+.baris{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.pautan{background:none;border:0;padding:0;cursor:pointer;color:var(--biru);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+/* garis gunting */
+.gunting{position:relative;height:0;margin:22px 0;border-top:2.5px dashed rgba(43,36,30,.45)}
+.gunting::before{content:"";position:absolute;left:-4px;top:-13px;width:26px;height:26px;
+  background:var(--kertas) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232b241e' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cpath d='M8.5 8l12 10M8.5 16l12-10'/%3E%3C/svg%3E") center/20px no-repeat}
+.kraf .gunting::before{background-color:var(--kraf)}
+
+/* medan tulisan */
+label{display:block;font-size:14px;font-weight:600;color:var(--pudar);margin-bottom:4px}
+.medan{width:100%;padding:9px 11px;border:0;border-bottom:2.5px solid var(--dakwat);background:rgba(255,255,255,.55);border-radius:3px 3px 0 0;font-size:17px}
+.medan::placeholder{color:#a3978a}
+.medan.tangan,.tangan{font-family:"Caveat","Fredoka",cursive;font-weight:700}
+.nota{font-size:14.5px;color:var(--pudar)}
+.ralat{color:#a92412;font-weight:600}
+.tersembunyi{display:none!important}
+
+/* soalan ya/tidak */
+dialog.tanya{border:0;padding:14px;background:none;max-width:min(94vw,470px);width:100%;overflow:visible}
+dialog.tanya::backdrop{background:rgba(10,30,24,.6)}
+dialog.tanya form{display:grid;gap:14px}
+dialog.tanya h2{font-size:24px}
+
+/* roti bakar */
+#roti{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) rotate(-1deg);z-index:50;max-width:min(92vw,520px);padding:11px 18px;
+  background:var(--dakwat);color:#fff;font-weight:600;border-radius:3px 8px 4px 7px;box-shadow:3px 4px 0 rgba(0,0,0,.3);transition:opacity .25s}
+#roti.salah{background:var(--merah)}#roti:empty{opacity:0;pointer-events:none}
+
+/* jadual */
+.jadual{width:100%;border-collapse:collapse}
+.jadual th,.jadual td{padding:9px 10px;text-align:left;border-bottom:1.5px dashed rgba(43,36,30,.3);vertical-align:middle}
+.jadual th{font-size:13.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--pudar)}
+.jadual td.n,.jadual th.n{text-align:center}
+.gulung{overflow-x:auto}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  body{background:#fff}
+  .tak-cetak{display:none!important}
+  .kertas::before{display:none}.kertas::after{filter:none;background:#fff;border:1.5px solid #999}
+  .bungkus{padding:0;max-width:none}
+  .butang{display:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
